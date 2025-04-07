@@ -1,0 +1,41 @@
+package com.cm6123.monopoly.game;
+
+public class Player {
+    /**
+     * The name of the player.
+     */
+    private final String name;
+    /**
+     * The position of the player on the board.
+     */
+    private Integer position;
+
+    /**
+     * Construct a player with the given name at the starting space of 1.
+     *
+     * @param playerName the name of this player.
+     */
+    public Player(final String playerName){
+        this.name = playerName;
+        this.position = 1;
+    }
+
+    /**
+     * Moves the player to a new space after a roll.
+     *
+     * @param roll the number of spaces that the player will move.
+     * @param boardSize the soze of the game board.
+     *
+     * @return the new position of the player.
+     */
+    public Integer moveSpaces(Integer roll, Integer boardSize){
+        Integer tempPos = position + roll;
+        if (tempPos <= boardSize){
+            position = tempPos;
+        }
+        else {
+            position = tempPos - boardSize;
+        }
+        return position;
+    }
+}
