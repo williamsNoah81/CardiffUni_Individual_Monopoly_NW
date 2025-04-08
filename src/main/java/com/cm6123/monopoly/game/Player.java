@@ -21,6 +21,24 @@ public class Player {
     }
 
     /**
+     * Gets the player's name.
+     *
+     * @return the name of the player.
+     */
+    public String getName(){
+        return name;
+    }
+
+    /**
+     * Gets the player's position.
+     *
+     * @return the position of the player.
+     */
+    public Integer getPosition(){
+        return position;
+    }
+
+    /**
      * Moves the player to a new space after a roll.
      *
      * @param roll the number of spaces that the player will move.
