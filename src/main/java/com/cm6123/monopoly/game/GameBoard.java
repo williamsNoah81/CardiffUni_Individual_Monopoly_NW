@@ -8,9 +8,9 @@ public class GameBoard {
      */
     private final Integer spaces;
     /**
-     * The board as a hashmap, with an integer (Square Number) indexing the square type.
+     * The board as a hashmap, with an integer (Square Number) indexing the space type.
      */
-    private final HashMap<Integer, String>  board = new HashMap<Integer, String>();
+    private final HashMap<Integer, SpaceType>  board = new HashMap<Integer, SpaceType>();
 
     /**
      * Construct a game board with the given number of spaces.
@@ -24,14 +24,12 @@ public class GameBoard {
     /**
      * Generate a game board with the given number of spaces, starting with a Home square.
      *
-     * @param spacesNum the number of spaces that will be on the board.
-     *
      * @return the HashMap of the game board.
      */
-    public HashMap<Integer, String> getBoard(){
-        board.put(1, "Home");
+    public HashMap<Integer, SpaceType> getBoard(){
+        board.put(1, SpaceType.HOME);
         for (int i = 1; i < spaces; i++) {
-            board.put(i + 1, "Road");
+            board.put(i + 1, SpaceType.ROAD);
         }
         return board;
     }

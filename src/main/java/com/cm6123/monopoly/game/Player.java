@@ -46,12 +46,11 @@ public class Player {
      *
      * @return the new position of the player.
      */
-    public Integer moveSpaces(Integer roll, Integer boardSize){
+    public Integer moveSpaces(final Integer roll, final Integer boardSize){
         Integer tempPos = position + roll;
         if (tempPos <= boardSize){
             position = tempPos;
-        }
-        else {
+        } else {
             position = tempPos - boardSize;
         }
         return position;
