@@ -1,8 +1,7 @@
 package com.cm6123.monopoly;
 
 import com.cm6123.monopoly.game.GameBoard;
-import com.cm6123.monopoly.game.Player;
-import com.cm6123.monopoly.game.SpaceType;
+import com.cm6123.monopoly.spaces.SpaceType;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;

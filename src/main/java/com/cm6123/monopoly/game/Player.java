@@ -11,6 +11,11 @@ public class Player {
     private Integer position;
 
     /**
+     * The balance of the player.
+     */
+    private Float balance;
+
+    /**
      * Construct a player with the given name at the starting space of 1.
      *
      * @param playerName the name of this player.
@@ -39,10 +44,19 @@ public class Player {
     }
 
     /**
+     * Gets the balance's name.
+     *
+     * @return the balance of the player.
+     */
+    public Float getBalance(){
+        return balance;
+    }
+
+    /**
      * Moves the player to a new space after a roll.
      *
      * @param roll the number of spaces that the player will move.
-     * @param boardSize the soze of the game board.
+     * @param boardSize the size of the game board.
      *
      * @return the new position of the player.
      */

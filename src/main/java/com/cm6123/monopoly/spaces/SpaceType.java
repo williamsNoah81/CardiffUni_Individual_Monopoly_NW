@@ -1,4 +1,4 @@
-package com.cm6123.monopoly.game;
+package com.cm6123.monopoly.spaces;
 
 /**
  * Enum that is the types of spaces that appear on the board.

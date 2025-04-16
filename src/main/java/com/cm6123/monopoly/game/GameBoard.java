@@ -1,5 +1,7 @@
 package com.cm6123.monopoly.game;
 
+import com.cm6123.monopoly.spaces.SpaceType;
+
 import java.util.HashMap;
 
 public class GameBoard {
