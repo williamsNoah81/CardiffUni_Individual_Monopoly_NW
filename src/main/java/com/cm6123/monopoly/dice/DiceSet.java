@@ -13,10 +13,12 @@ public class DiceSet {
 
     /**
      * Construct a DiceSet with two dice.
+     *
+     * @param thisDie the die that will be rolled.
      */
-    public DiceSet(){
+    public DiceSet(final Dice thisDie){
         numberOfDice = 2;
-        theDiceToRoll = new Dice(6);
+        theDiceToRoll = thisDie;
     }
 
     /**
@@ -26,7 +28,7 @@ public class DiceSet {
      */
     public Integer roll(){
         Integer roll = 0;
-        for (int i = 0; i < numberOfDice - 1; i++) {
+        for (int i = 0; i < numberOfDice; i++) {
             roll = roll + theDiceToRoll.roll();
         }
         return roll;
