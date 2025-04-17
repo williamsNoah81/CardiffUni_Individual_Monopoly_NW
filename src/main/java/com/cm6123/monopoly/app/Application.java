@@ -1,5 +1,6 @@
 package com.cm6123.monopoly.app;
 
+import com.cm6123.monopoly.game.PlayerSet;
 import com.cm6123.monopoly.game.Welcome;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -33,6 +34,11 @@ public final class Application {
 
         // Print the welcome message to the console. The content comes from the game package.
         System.out.println(welcome.welcomeMessage());
+
+//        PlayerSet PS = new PlayerSet();
+
+//        while (PS.isGameOver() == false){
+//        }
 
         logger.info("Application closing");
     }
