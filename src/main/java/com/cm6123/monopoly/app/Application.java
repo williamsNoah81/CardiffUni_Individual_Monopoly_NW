@@ -1,9 +1,16 @@
 package com.cm6123.monopoly.app;
 
+import com.cm6123.monopoly.dice.Dice;
+import com.cm6123.monopoly.dice.DiceSet;
+import com.cm6123.monopoly.game.GameBoard;
+import com.cm6123.monopoly.game.Player;
 import com.cm6123.monopoly.game.PlayerSet;
 import com.cm6123.monopoly.game.Welcome;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.HashMap;
+import java.util.Scanner;
 
 
 public final class Application {
@@ -22,6 +29,7 @@ public final class Application {
      *
      * @param args command line args.
      */
+    @SuppressWarnings({"checkstyle:RegexpSingleline", "checkstyle:SimplifyBooleanExpression"})
     public static void main(final String[] args) {
 
 
@@ -34,11 +42,42 @@ public final class Application {
 
         // Print the welcome message to the console. The content comes from the game package.
         System.out.println(welcome.welcomeMessage());
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Please enter the number of Players (between 2 and 10)");
+        Integer playersNum = sc.nextInt();
+        String[] playerNames = new String[playersNum];
 
-//        PlayerSet PS = new PlayerSet();
+        for (int i = 0; i < playersNum; i++) {
+            String tempNum = Integer.toString(i + 1);
+            System.out.println("Please enter the name of player " + tempNum);
+            String tempName = sc.nextLine();
 
-//        while (PS.isGameOver() == false){
-//        }
+            playerNames[i] = tempName;
+        }
+        System.out.println("How many turns would you like to play?");
+        Integer turnNum = sc.nextInt();
+
+        PlayerSet ps = new PlayerSet(playersNum, turnNum, playerNames);
+        Player[] players = ps.getPlayers();
+
+        System.out.println("How many spaces would you like on the board?");
+        Integer spaceNum = sc.nextInt();
+
+        GameBoard gb = new GameBoard(spaceNum);
+        HashMap board = gb.getBoard();
+
+        DiceSet dice = new DiceSet(new Dice(6));
+
+//      while the game is not over.
+        while (!ps.isGameOver()){
+            Player tempPlayer = players[ps.getPlayerTurn()];
+            logger.info("new loop");
+            System.out.println("Turn " + ps.getTurn()
+                    + "\n" + tempPlayer.getName() + " is rolling");
+            Integer thisRoll = dice.roll();
+            tempPlayer.moveSpaces(thisRoll, spaceNum);
+            ps.nextPlayer();
+        }
 
         logger.info("Application closing");
     }

@@ -5,6 +5,7 @@ public class Player {
      * The name of the player.
      */
     private final String name;
+
     /**
      * The position of the player on the board.
      */
@@ -13,7 +14,12 @@ public class Player {
     /**
      * The balance of the player.
      */
-    private Float balance;
+    private double balance;
+
+    /**
+     * The number of turns that a player will miss.
+     */
+    private Integer missingTurns;
 
     /**
      * Construct a player with the given name at the starting space of 1.
@@ -23,6 +29,8 @@ public class Player {
     public Player(final String playerName){
         this.name = playerName;
         this.position = 1;
+        this.balance = 1000.00;
+        this.missingTurns = 0;
     }
 
     /**
@@ -48,7 +56,7 @@ public class Player {
      *
      * @return the balance of the player.
      */
-    public Float getBalance(){
+    public double getBalance(){
         return balance;
     }
 

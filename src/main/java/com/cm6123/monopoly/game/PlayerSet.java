@@ -1,7 +1,5 @@
 package com.cm6123.monopoly.game;
 
-import java.util.ArrayList;
-
 
 public class PlayerSet {
 
@@ -12,7 +10,7 @@ public class PlayerSet {
     /**
      * The order of players.
      */
-    private ArrayList<String> playerOrder = new ArrayList<String>();
+    private final String[] playerOrder;
     /**
      * The index of the current player.
      */
@@ -22,7 +20,7 @@ public class PlayerSet {
      */
     private Integer currentTurn;
     /**
-     * The total number of turn.
+     * The total number of turns.
      */
     private final Integer numberOfTurns;
 
@@ -33,14 +31,27 @@ public class PlayerSet {
      *
      * @param turnNum the number of turns
      *
-     * @param playerNames an array of the player names
+     * @param players an array of the player names
      */
-    public PlayerSet(final Integer playerNum,final Integer turnNum, final ArrayList<String> playerNames){
+    public PlayerSet(final Integer playerNum, final Integer turnNum, final String[] players){
         numberOfPlayers = playerNum;
         numberOfTurns = turnNum;
-        playerOrder = playerNames;
+        playerOrder = players;
         currentPlayerIndex = 0;
         currentTurn = 1;
+    }
+
+    /**
+     * Creates an array of players in order of creation.
+     *
+     * @return the array of players.
+     */
+    public Player[] getPlayers(){
+        Player[] setOfPlayers = new Player[numberOfPlayers];
+        for (int i = 0; i < playerOrder.length; i++) {
+            setOfPlayers[i] = new Player(playerOrder[i]);
+        }
+        return setOfPlayers;
     }
 
     /**
@@ -62,5 +73,23 @@ public class PlayerSet {
      */
     public Boolean isGameOver(){
         return currentTurn > numberOfTurns;
+    }
+
+    /**
+     * Gets the current turn.
+     *
+     * @return the number of the turn.
+     */
+    public Integer getTurn(){
+        return currentTurn;
+    }
+
+    /**
+     * Gets the index of the current player.
+     *
+     * @return the index of the player.
+     */
+    public Integer getPlayerTurn(){
+        return currentPlayerIndex;
     }
 }
