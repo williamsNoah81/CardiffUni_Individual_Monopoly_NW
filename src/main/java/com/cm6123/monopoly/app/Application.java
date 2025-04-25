@@ -6,6 +6,7 @@ import com.cm6123.monopoly.game.GameBoard;
 import com.cm6123.monopoly.game.Player;
 import com.cm6123.monopoly.game.PlayerSet;
 import com.cm6123.monopoly.game.Welcome;
+import com.cm6123.monopoly.game.Winner;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -29,7 +30,6 @@ public final class Application {
      *
      * @param args command line args.
      */
-    @SuppressWarnings({"checkstyle:RegexpSingleline", "checkstyle:SimplifyBooleanExpression"})
     public static void main(final String[] args) {
 
 
@@ -45,6 +45,7 @@ public final class Application {
         Scanner sc = new Scanner(System.in);
         System.out.println("Please enter the number of Players (between 2 and 10)");
         Integer playersNum = sc.nextInt();
+        sc.nextLine();
         String[] playerNames = new String[playersNum];
 
         for (int i = 0; i < playersNum; i++) {
@@ -62,6 +63,7 @@ public final class Application {
 
         System.out.println("How many spaces would you like on the board?");
         Integer spaceNum = sc.nextInt();
+        sc.nextLine();
 
         GameBoard gb = new GameBoard(spaceNum);
         HashMap board = gb.getBoard();
@@ -81,8 +83,9 @@ public final class Application {
             + "\nAnd is now on space " + tempPlayer.getPosition());
             ps.nextPlayer();
         }
-        System.out.println("Game Over!");
-
+        Winner w = new Winner(players);
+        System.out.println("Game Over!"
+        + "\nThe Winner is " + w.findWinner());
         logger.info("Application closing");
     }
 

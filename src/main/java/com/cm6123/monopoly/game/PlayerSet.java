@@ -25,7 +25,7 @@ public class PlayerSet {
     private final Integer numberOfTurns;
 
     /**
-     * Constrict a player set with the given number of players.
+     * Construct a player set with the given number of players.
      *
      * @param playerNum the number of players
      *
