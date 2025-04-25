@@ -68,16 +68,20 @@ public final class Application {
 
         DiceSet dice = new DiceSet(new Dice(6));
 
-//      while the game is not over.
+//      The main game loop, which will end when all turns are completed.
         while (!ps.isGameOver()){
             Player tempPlayer = players[ps.getPlayerTurn()];
             logger.info("new loop");
             System.out.println("Turn " + ps.getTurn()
-                    + "\n" + tempPlayer.getName() + " is rolling");
+                    + "\n" + tempPlayer.getName() + ", enter to roll");
+            sc.nextLine();
             Integer thisRoll = dice.roll();
             tempPlayer.moveSpaces(thisRoll, spaceNum);
+            System.out.println(tempPlayer.getName() + " has moved " + thisRoll.toString() + " spaces"
+            + "\nAnd is now on space " + tempPlayer.getPosition());
             ps.nextPlayer();
         }
+        System.out.println("Game Over!");
 
         logger.info("Application closing");
     }

@@ -65,16 +65,13 @@ public class Player {
      *
      * @param roll the number of spaces that the player will move.
      * @param boardSize the size of the game board.
-     *
-     * @return the new position of the player.
      */
-    public Integer moveSpaces(final Integer roll, final Integer boardSize){
+    public void moveSpaces(final Integer roll, final Integer boardSize){
         Integer tempPos = position + roll;
         if (tempPos <= boardSize){
             position = tempPos;
         } else {
             position = tempPos - boardSize;
         }
-        return position;
     }
 }

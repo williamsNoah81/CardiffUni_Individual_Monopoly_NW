@@ -58,7 +58,7 @@ public class PlayerSet {
      * Changes the turn to the next player.
      */
     public void nextPlayer(){
-        if (currentPlayerIndex == numberOfPlayers){
+        if (currentPlayerIndex + 1 == numberOfPlayers){
             currentPlayerIndex = 0;
             currentTurn += 1;
         } else {

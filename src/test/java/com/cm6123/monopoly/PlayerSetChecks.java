@@ -1,4 +1,59 @@
 package com.cm6123.monopoly;
 
+import com.cm6123.monopoly.game.Player;
+import com.cm6123.monopoly.game.PlayerSet;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 public class PlayerSetChecks {
+
+    @Test
+    public void shouldEqual1AfterNewTurn(){
+        String[] players = {"John", "Paul"};
+        PlayerSet ps = new PlayerSet(2, 3, players);
+        ps.nextPlayer();
+
+        assertEquals(1, ps.getPlayerTurn());
+    }
+
+    @Test
+    public void shouldEqual2AfterTwoNewTurns(){
+        String[] players = {"John", "Paul", "George"};
+        PlayerSet ps = new PlayerSet(3, 3, players);
+        ps.nextPlayer();
+        ps.nextPlayer();
+
+        assertEquals(2, ps.getPlayerTurn());
+    }
+
+    @Test
+    public void shouldEqual0AfterResetOnNewTurn(){
+        String[] players = {"John", "Paul"};
+        PlayerSet ps = new PlayerSet(2, 3, players);
+        ps.nextPlayer();
+        ps.nextPlayer();
+
+        assertEquals(0, ps.getPlayerTurn());
+    }
+
+    @Test
+    public void ShouldEndGameAfterTwoTurns(){
+        String[] players = {"John", "Paul"};
+        PlayerSet ps = new PlayerSet(2, 2, players);
+        for (int i = 0; i < 4; i++) {
+            ps.nextPlayer();
+        }
+
+        assertEquals(true, ps.isGameOver());
+    }
+
+    @Test
+    public void shouldReturnCorrectNamesFromPlayerSet(){
+        String[] players = {"John", "Paul", "George", "Ringo"};
+        PlayerSet ps = new PlayerSet(4, 2, players);
+
+        assertEquals("George", ps.getPlayers()[2].getName());
+    }
+
 }
