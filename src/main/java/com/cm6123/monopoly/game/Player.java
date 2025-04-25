@@ -71,7 +71,10 @@ public class Player {
         if (tempPos <= boardSize){
             position = tempPos;
         } else {
+            // makes the position repeat through the board.
             position = tempPos - boardSize;
+            // £200 for landing on go or passing.
+            balance += 200.00;
         }
     }
 }
