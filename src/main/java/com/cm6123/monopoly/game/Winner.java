@@ -7,10 +7,6 @@ public class Winner {
      */
     private final Player[] players;
     /**
-     * The name of the winner.
-     */
-    private String winName;
-    /**
      * Constructor for the winner class.
      *
      * @param thePlayers the list of players.
@@ -25,7 +21,7 @@ public class Winner {
      * @return the winner's name
      */
     public String findWinner(){
-        winName = players[0].getName();
+        String winName = players[0].getName();
         for (int i = 0; i < players.length - 1; i++) {
             if (players[i].getBalance() < players[i + 1].getBalance()){
                 winName = players[i + 1].getName();

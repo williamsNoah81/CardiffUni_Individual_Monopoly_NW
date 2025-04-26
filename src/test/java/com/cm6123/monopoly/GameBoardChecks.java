@@ -2,6 +2,7 @@ package com.cm6123.monopoly;
 
 import com.cm6123.monopoly.game.GameBoard;
 import com.cm6123.monopoly.spaces.SpaceType;
+import com.cm6123.monopoly.spaces.Space;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -11,14 +12,14 @@ import java.util.HashMap;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+
 
 public class GameBoardChecks {
 
     @Test
     public void shouldReturnBoardOf16Length(){
         GameBoard gb = new GameBoard(16);
-        HashMap<Integer, SpaceType> board = gb.getBoard();
+        HashMap<Integer, Space> board = gb.getBoard();
 
         assertEquals(16,board.size());
     }
@@ -26,9 +27,9 @@ public class GameBoardChecks {
     @Test
     public void shouldHaveHomeFirstSpace(){
         GameBoard gb = new GameBoard(16);
-        HashMap<Integer, SpaceType> board = gb.getBoard();
+        HashMap<Integer, Space> board = gb.getBoard();
 
-        assertEquals(SpaceType.HOME,board.get(1));
+        assertEquals(SpaceType.HOME,board.get(1).getType());
     }
 
     private static Stream<Arguments> provideSpaceType(){
@@ -43,8 +44,8 @@ public class GameBoardChecks {
     @MethodSource("provideSpaceType")
     public void shouldReturnCorrectSpaceType(SpaceType type, Integer space){
         GameBoard gb = new GameBoard(16);
-        HashMap<Integer, SpaceType> board = gb.getBoard();
+        HashMap<Integer, Space> board = gb.getBoard();
 
-        assertEquals(type,board.get(space));
+        assertEquals(type,board.get(space).getType());
     }
 }
