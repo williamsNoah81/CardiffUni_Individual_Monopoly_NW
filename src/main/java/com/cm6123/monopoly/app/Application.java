@@ -7,6 +7,7 @@ import com.cm6123.monopoly.game.Player;
 import com.cm6123.monopoly.game.PlayerSet;
 import com.cm6123.monopoly.game.Welcome;
 import com.cm6123.monopoly.game.Winner;
+import com.cm6123.monopoly.spaces.Space;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -66,7 +67,7 @@ public final class Application {
         sc.nextLine();
 
         GameBoard gb = new GameBoard(spaceNum);
-        HashMap board = gb.getBoard();
+        HashMap<Integer, Space> board = gb.getBoard();
 
         DiceSet dice = new DiceSet(new Dice(6));
 
@@ -81,6 +82,12 @@ public final class Application {
             tempPlayer.moveSpaces(thisRoll, spaceNum);
             System.out.println(tempPlayer.getName() + " has moved " + thisRoll.toString() + " spaces"
             + "\nAnd is now on space " + tempPlayer.getPosition());
+            Space thisSpace = board.get(tempPlayer.getPosition());
+            System.out.println("Before actions, " + tempPlayer.getName()
+                    + " had £" + tempPlayer.getBalance());
+            gb.spaceAction(tempPlayer,thisSpace.getType(),thisRoll);
+            System.out.println("After actions, " + tempPlayer.getName()
+                    + " now has £" + tempPlayer.getBalance());
             ps.nextPlayer();
         }
         Winner w = new Winner(players);

@@ -1,5 +1,6 @@
 package com.cm6123.monopoly.game;
 
+import com.cm6123.monopoly.spaces.ConZone;
 import com.cm6123.monopoly.spaces.Space;
 import com.cm6123.monopoly.spaces.SpaceType;
 
@@ -14,7 +15,7 @@ public class GameBoard {
     /**
      * The board as a hashmap, with an integer (Square Number) indexing the space type.
      */
-    private final HashMap<Integer, Space>  board = new HashMap<Integer, Space>();
+    private final HashMap<Integer, Space>  board = new HashMap<>();
 
     /**
      * Construct a game board with the given number of spaces.
@@ -45,9 +46,30 @@ public class GameBoard {
     public void addConZone(){
         Random rand = new Random();
         Integer tempRand = rand.nextInt(spaces - 1) + 2;
-        Integer zoneSpace = tempRand;
         for (int i = 0; i < 3; i++) {
             board.replace(tempRand + i, new Space(SpaceType.CONZONE));
+        }
+    }
+
+    /**
+     * Creates an instance of and calls the operation for the space.
+     *
+     * @param currentPlayer the player whose turn it is.
+     *
+     * @param roll the number rolled by the played.
+     *
+     * @param type the type of space landed on.
+     */
+    public void spaceAction(final Player currentPlayer, final SpaceType type, final Integer roll){
+        switch (type){
+            // Amount for landing on/passing home is added during the movement.
+            case HOME, ROAD:
+            default:
+                break;
+            case CONZONE:
+                ConZone cz = new ConZone();
+                Double fine = cz.calcFine(roll);
+                currentPlayer.removeFunds(fine);
         }
     }
 }

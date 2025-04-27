@@ -77,4 +77,22 @@ public class Player {
             balance += 200.00;
         }
     }
+
+    /**
+     * Adds the desired amount ot the balance.
+     *
+     * @param amount the amount to be added.
+     */
+    public void addFunds(final Double amount){
+        balance += amount;
+    }
+
+    /**
+     * Removes the desired amount ot the balance.
+     *
+     * @param amount the amount to be removed.
+     */
+    public void removeFunds(final Double amount){
+        balance -= amount;
+    }
 }
