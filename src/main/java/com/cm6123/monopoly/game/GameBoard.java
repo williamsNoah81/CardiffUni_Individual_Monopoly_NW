@@ -32,30 +32,22 @@ public class GameBoard {
      */
     public HashMap<Integer, Space> getBoard(){
         board.put(1,new Space(SpaceType.HOME));
-        Integer conZone = addConZone();
         for (int i = 1; i < spaces; i++) {
-            if (i == conZone){
-                for (int j = 0; j < 3; j++) {
-                    board.put(conZone + j, new Space(SpaceType.CONZONE));
-                }
-                i += 2;
-            } else {
                 board.put(i + 1, new Space(SpaceType.ROAD));
-            }
         }
-
+        addConZone();
         return board;
     }
 
     /**
      * Adds a congestion zone to a board.
-     *
-     * @return the start of the congestion zone
      */
-    public Integer addConZone(){
+    public void addConZone(){
         Random rand = new Random();
         Integer tempRand = rand.nextInt(spaces - 1) + 2;
         Integer zoneSpace = tempRand;
-        return zoneSpace;
+        for (int i = 0; i < 3; i++) {
+            board.replace(tempRand + i, new Space(SpaceType.CONZONE));
+        }
     }
 }

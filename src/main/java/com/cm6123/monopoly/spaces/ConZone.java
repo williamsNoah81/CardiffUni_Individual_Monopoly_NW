@@ -1,11 +1,14 @@
 package com.cm6123.monopoly.spaces;
 
 public class ConZone extends Space{
-//    /**
-//     * Calculates the price of the fine.
-//     *
-//     * @return the amount of money for thr fine.
-//     */
-//    public Double calcFine(){
-//    }
+    /**
+     * Calculates the price of the fine.
+     *
+     * @param roll the number that the player rolled.
+     *
+     * @return the amount of money for thr fine.
+     */
+    public Double calcFine(final Integer roll){
+        return roll * 10.00;
+    }
 }
