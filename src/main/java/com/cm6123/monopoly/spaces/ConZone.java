@@ -1,6 +1,14 @@
 package com.cm6123.monopoly.spaces;
 
 public class ConZone extends Space{
+
+    /**
+     * Constructs a congestion zone space.
+     */
+    public ConZone(){
+        setType(SpaceType.CONZONE);
+    }
+
     /**
      * Calculates the price of the fine.
      *

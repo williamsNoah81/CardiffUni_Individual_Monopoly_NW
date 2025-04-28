@@ -79,9 +79,9 @@ public final class Application {
                     + "\n" + tempPlayer.getName() + ", enter to roll");
             sc.nextLine();
             Integer thisRoll = dice.roll();
-            tempPlayer.moveSpaces(thisRoll, spaceNum);
-            System.out.println(tempPlayer.getName() + " has moved " + thisRoll.toString() + " spaces"
-            + "\nAnd is now on space " + tempPlayer.getPosition());
+            System.out.println(tempPlayer.moveSpaces(thisRoll, spaceNum));
+//            System.out.println(tempPlayer.getName() + " has moved " + thisRoll.toString() + " spaces"
+//            + "\nAnd is now on space " + tempPlayer.getPosition());
             Space thisSpace = board.get(tempPlayer.getPosition());
             System.out.println("Before actions, " + tempPlayer.getName()
                     + " had £" + tempPlayer.getBalance());

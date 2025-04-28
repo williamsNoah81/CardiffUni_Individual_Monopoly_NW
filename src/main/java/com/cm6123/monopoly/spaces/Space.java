@@ -4,7 +4,7 @@ public class Space {
     /**
      * The space type of this space.
      */
-    private final SpaceType type;
+    private SpaceType type;
 
     /**
      * Default constructor creates a road type space.
@@ -27,5 +27,14 @@ public class Space {
      */
     public SpaceType getType() {
         return type;
+    }
+
+    /**
+     * Sets the type of space, used when creating instances of child classes.
+     *
+     * @param wantType the needed type of the space.
+     */
+    public void setType(final SpaceType wantType){
+        this.type = wantType;
     }
 }

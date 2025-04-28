@@ -1,8 +1,6 @@
 package com.cm6123.monopoly.game;
 
-import com.cm6123.monopoly.spaces.ConZone;
-import com.cm6123.monopoly.spaces.Space;
-import com.cm6123.monopoly.spaces.SpaceType;
+import com.cm6123.monopoly.spaces.*;
 
 import java.util.HashMap;
 import java.util.Random;
@@ -32,9 +30,9 @@ public class GameBoard {
      * @return the HashMap of the game board.
      */
     public HashMap<Integer, Space> getBoard(){
-        board.put(1,new Space(SpaceType.HOME));
+        board.put(1,new Home());
         for (int i = 1; i < spaces; i++) {
-                board.put(i + 1, new Space(SpaceType.ROAD));
+                board.put(i + 1, new Road());
         }
         addConZone();
         return board;
@@ -45,11 +43,24 @@ public class GameBoard {
      */
     public void addConZone(){
         Random rand = new Random();
-        Integer tempRand = rand.nextInt(spaces - 1) + 2;
+        Integer tempRand = rand.nextInt(spaces - 3) + 1;
         for (int i = 0; i < 3; i++) {
             board.replace(tempRand + i, new Space(SpaceType.CONZONE));
         }
     }
+
+//    /**
+//     * Adds properties to a board.
+//     */
+//    public void addProperties(){
+//        Random rand = new Random();
+//
+//        Integer
+//        Integer tempRand = rand.nextInt(spaces - 1);
+//        for (int i = 0; i < 3; i++) {
+//            board.replace(tempRand + i, new Space(SpaceType.CONZONE));
+//        }
+//    }
 
     /**
      * Creates an instance of and calls the operation for the space.

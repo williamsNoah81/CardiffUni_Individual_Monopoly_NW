@@ -1,5 +1,6 @@
 package com.cm6123.monopoly.game;
 
+
 public class Player {
     /**
      * The name of the player.
@@ -65,9 +66,12 @@ public class Player {
      *
      * @param roll the number of spaces that the player will move.
      * @param boardSize the size of the game board.
+     *
+     * @return a message for the user.
      */
-    public void moveSpaces(final Integer roll, final Integer boardSize){
+    public String moveSpaces(final Integer roll, final Integer boardSize){
         Integer tempPos = position + roll;
+        String message = "You have moved to space " + tempPos;
         if (tempPos <= boardSize){
             position = tempPos;
         } else {
@@ -75,7 +79,10 @@ public class Player {
             position = tempPos - boardSize;
             // £200 for landing on go or passing.
             balance += 200.00;
+            message = "You have passed Home, by landing on space "
+                    + tempPos + " and you have collected £200";
         }
+        return message;
     }
 
     /**
