@@ -7,6 +7,7 @@ import com.cm6123.monopoly.spaces.Road;
 import com.cm6123.monopoly.spaces.Space;
 import com.cm6123.monopoly.spaces.SpaceType;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Random;
 
@@ -19,6 +20,21 @@ public class GameBoard {
      * The board as a hashmap, with an integer (Square Number) indexing the space type.
      */
     private final HashMap<Integer, Space>  board = new HashMap<>();
+
+    /**
+     * All potential properties.
+     */
+    private final ArrayList<String> propertyNames = new ArrayList<>();
+
+    /**
+     * All prices of potential properties.
+     */
+    private final HashMap<String, Double> propertyPrices = new HashMap<>();
+
+    /**
+     * All prices of rent of potential properties.
+     */
+    private final HashMap<String, Double> propertyRent = new HashMap<>();
 
     /**
      * Construct a game board with the given number of spaces.
@@ -61,14 +77,25 @@ public class GameBoard {
         Random rand = new Random();
 
         Integer numOfProperties = Math.round(spaces/4) ;
-        Integer tempRand = rand.nextInt(spaces - 1);
+        if(numOfProperties > propertyNames.size()){
+            numOfProperties = propertyNames.size();
+        }
+        Integer tempRand;
+
         for (int i = 0; i < numOfProperties; i++) {
-            board.replace(tempRand + i, new Property());
+            do{
+                tempRand = rand.nextInt(spaces - 1) + 1;
+            } while (!board.get(tempRand).getType().equals(SpaceType.ROAD));
+            String tempName = propertyNames.get(i);
+            board.replace(tempRand + i, new Property(tempName,
+                    propertyPrices.get(tempName), propertyRent.get(tempName)));
         }
     }
 
     /**
      * Creates an instance of and calls the operation for the space.
+     *
+     * @param currentSpace the space that has been landed on
      *
      * @param currentPlayer the player whose turn it is.
      *
@@ -76,16 +103,48 @@ public class GameBoard {
      *
      * @param type the type of space landed on.
      */
-    public void spaceAction(final Player currentPlayer, final SpaceType type, final Integer roll){
+    public void spaceAction(
+            final Integer currentSpace, final Player currentPlayer, final SpaceType type, final Integer roll){
         switch (type){
             // Amount for landing on/passing home is added during the movement.
             case HOME, ROAD:
             default:
                 break;
             case CONZONE:
-                ConZone cz = new ConZone();
+                ConZone cz = (ConZone) board.get(currentSpace);
                 Double fine = cz.calcFine(roll);
                 currentPlayer.removeFunds(fine);
+                break;
+            case PROPERTY:
+                Property pr = (Property) board.get(currentSpace);
+                if (pr.getHasOwner()){
+                    pr.getPropertyName();// placeholder
+                } else {
+                    Double cost = pr.buyProperty(currentPlayer);
+                    currentPlayer.removeFunds(cost);
+                }
         }
+    }
+
+    /**
+     * Adds a property to the HashMap,
+     * used in application to create the available properties.
+     *
+     * @param name the name of the property
+     * @param price the cost to buy the property
+     * @param rent the cost to pay rent
+     */
+    public void addProperty(final String name, final Double price, final Double rent){
+        propertyNames.add(name);
+        propertyPrices.put(name,price);
+        propertyRent.put(name,rent);
+    }
+
+    /**
+     * Gets the list of properties.
+     * @return the property names
+     */
+    public ArrayList<String> getPropertyNames() {
+        return propertyNames;
     }
 }

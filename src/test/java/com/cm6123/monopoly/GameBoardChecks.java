@@ -61,4 +61,12 @@ public class GameBoardChecks {
         }
         assertEquals(3,count);
     }
+
+    @Test
+    public void shouldReturnListOf1Length(){
+        GameBoard gb = new GameBoard(16);
+        gb.addProperty("abc",100.00,10.00);
+
+        assertEquals(1,gb.getPropertyNames().size());
+    }
 }

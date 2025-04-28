@@ -67,6 +67,13 @@ public final class Application {
         sc.nextLine();
 
         GameBoard gb = new GameBoard(spaceNum);
+        // creating potential properties
+        gb.addProperty("Old Kent Road", 60.00, 5.00);
+        gb.addProperty("Euston Road", 100.00, 10.00);
+        gb.addProperty("Whitehall", 140.00, 15.00);
+        gb.addProperty("Fleet Street", 220.00, 20.00);
+        gb.addProperty("Leicester Square", 260.00, 25.00);
+        gb.addProperty("Mayfair", 400.00, 35.00);
         HashMap<Integer, Space> board = gb.getBoard();
 
         DiceSet dice = new DiceSet(new Dice(6));
@@ -80,12 +87,10 @@ public final class Application {
             sc.nextLine();
             Integer thisRoll = dice.roll();
             System.out.println(tempPlayer.moveSpaces(thisRoll, spaceNum));
-//            System.out.println(tempPlayer.getName() + " has moved " + thisRoll.toString() + " spaces"
-//            + "\nAnd is now on space " + tempPlayer.getPosition());
             Space thisSpace = board.get(tempPlayer.getPosition());
             System.out.println("Before actions, " + tempPlayer.getName()
                     + " had £" + tempPlayer.getBalance());
-            gb.spaceAction(tempPlayer,thisSpace.getType(),thisRoll);
+            gb.spaceAction(tempPlayer.getPosition(), tempPlayer,thisSpace.getType(),thisRoll);
             System.out.println("After actions, " + tempPlayer.getName()
                     + " now has £" + tempPlayer.getBalance());
             ps.nextPlayer();
