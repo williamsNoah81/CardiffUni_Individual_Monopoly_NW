@@ -57,7 +57,7 @@ public class Property extends Space{
      * gets the name of the property.
      * @return the property name
      */
-    public String getPropertyName() {
+    public String getName() {
         return propertyName;
     }
 
@@ -67,5 +67,29 @@ public class Property extends Space{
      */
     public Boolean getHasOwner(){
         return hasOwner;
+    }
+
+    /**
+     * gets the price of the property.
+     * @return the property price
+     */
+    public Double getPrice(){
+        return propertyPrice;
+    }
+
+    /**
+     * gets the rent price of the property.
+     * @return the property rent price
+     */
+    public Double getRent(){
+        return propertyRent;
+    }
+
+    /**
+     * gets the property owner.
+     * @return the player that wons this property
+     */
+    public Player getOwner(){
+        return owner;
     }
 }

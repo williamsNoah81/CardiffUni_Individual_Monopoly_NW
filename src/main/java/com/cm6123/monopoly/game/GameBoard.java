@@ -56,6 +56,7 @@ public class GameBoard {
                 board.put(i + 1, new Road());
         }
         addConZone();
+        addProperties();
         return board;
     }
 
@@ -87,7 +88,7 @@ public class GameBoard {
                 tempRand = rand.nextInt(spaces - 1) + 1;
             } while (!board.get(tempRand).getType().equals(SpaceType.ROAD));
             String tempName = propertyNames.get(i);
-            board.replace(tempRand + i, new Property(tempName,
+            board.replace(tempRand, new Property(tempName,
                     propertyPrices.get(tempName), propertyRent.get(tempName)));
         }
     }
@@ -118,7 +119,7 @@ public class GameBoard {
             case PROPERTY:
                 Property pr = (Property) board.get(currentSpace);
                 if (pr.getHasOwner()){
-                    pr.getPropertyName();// placeholder
+                    pr.getName();// placeholder
                 } else {
                     Double cost = pr.buyProperty(currentPlayer);
                     currentPlayer.removeFunds(cost);

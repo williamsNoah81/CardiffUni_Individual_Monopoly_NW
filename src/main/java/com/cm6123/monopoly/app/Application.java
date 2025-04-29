@@ -7,7 +7,9 @@ import com.cm6123.monopoly.game.Player;
 import com.cm6123.monopoly.game.PlayerSet;
 import com.cm6123.monopoly.game.Welcome;
 import com.cm6123.monopoly.game.Winner;
+import com.cm6123.monopoly.spaces.Property;
 import com.cm6123.monopoly.spaces.Space;
+import com.cm6123.monopoly.spaces.SpaceType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -90,7 +92,26 @@ public final class Application {
             Space thisSpace = board.get(tempPlayer.getPosition());
             System.out.println("Before actions, " + tempPlayer.getName()
                     + " had £" + tempPlayer.getBalance());
-            gb.spaceAction(tempPlayer.getPosition(), tempPlayer,thisSpace.getType(),thisRoll);
+            if (thisSpace.getType().equals(SpaceType.PROPERTY)){
+                Property thisProp = (Property)thisSpace;
+                if (thisProp.getHasOwner()){
+                    System.out.println("You have landed on " + thisProp.getName()
+                    + "\nIt is owned by " + thisProp.getOwner().getName()
+                    + "You must pay them £" + thisProp.getRent());
+                } else {
+                    System.out.println("You have landed on " + thisProp.getName()
+                            + "\nIt costs £" + thisProp.getPrice() + ", would you like to purchase it? y/n");
+                    String ans = sc.nextLine();
+                    if (ans.equals("y")) {
+                        gb.spaceAction(tempPlayer.getPosition(), tempPlayer, thisSpace.getType(), thisRoll);
+                        System.out.println("You now own " + thisProp.getName());
+                    } else {
+                        System.out.println("You did not purchase " + thisProp.getName());
+                    }
+                }
+            } else {
+                gb.spaceAction(tempPlayer.getPosition(), tempPlayer,thisSpace.getType(),thisRoll);
+            }
             System.out.println("After actions, " + tempPlayer.getName()
                     + " now has £" + tempPlayer.getBalance());
             ps.nextPlayer();
