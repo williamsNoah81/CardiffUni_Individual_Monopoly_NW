@@ -1,6 +1,8 @@
 package com.cm6123.monopoly;
 
 import com.cm6123.monopoly.game.GameBoard;
+import com.cm6123.monopoly.game.Player;
+import com.cm6123.monopoly.spaces.Property;
 import com.cm6123.monopoly.spaces.SpaceType;
 import com.cm6123.monopoly.spaces.Space;
 import org.junit.jupiter.api.Test;
@@ -68,5 +70,24 @@ public class GameBoardChecks {
         gb.addProperty("abc",100.00,10.00);
 
         assertEquals(1,gb.getPropertyNames().size());
+    }
+
+    @Test
+    public void shouldHaveFourPropertySpaces(){
+        GameBoard gb = new GameBoard(16);
+
+        gb.addProperty("Old Kent Road", 60.00, 5.00);
+        gb.addProperty("Euston Road", 100.00, 10.00);
+        gb.addProperty("Whitehall", 140.00, 15.00);
+        gb.addProperty("Fleet Street", 220.00, 20.00);
+
+        HashMap<Integer, Space> board = gb.getBoard();
+        Integer count = 0;
+        for (int i = 0; i < board.size(); i++) {
+            if (board.get(i + 1).getType().equals(SpaceType.PROPERTY)) {
+                count++;
+            }
+        }
+        assertEquals(4,count);
     }
 }

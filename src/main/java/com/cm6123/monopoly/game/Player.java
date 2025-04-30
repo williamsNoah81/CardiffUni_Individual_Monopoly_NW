@@ -72,7 +72,7 @@ public class Player {
     public String moveSpaces(final Integer roll, final Integer boardSize){
         Integer tempPos = position + roll;
         String message = "After a roll of " + roll
-                + ",you have moved to space " + tempPos;
+                + ",\nYou have moved to space " + tempPos;
         if (tempPos <= boardSize){
             position = tempPos;
         } else {
@@ -81,7 +81,7 @@ public class Player {
             // £200 for landing on go or passing.
             balance += 200.00;
             message ="After a roll of " + roll
-                    + "You have passed Home, by landing on space "
+                    + ",\nYou have passed Home, by landing on space "
                     + tempPos + " and you have collected £200";
         }
         return message;

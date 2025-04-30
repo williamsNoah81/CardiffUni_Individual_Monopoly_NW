@@ -39,6 +39,7 @@ public class Property extends Space{
         this.propertyPrice = price;
         this.propertyRent = rent;
         this.hasOwner = false;
+        setType(SpaceType.PROPERTY);
     }
 
     /**
