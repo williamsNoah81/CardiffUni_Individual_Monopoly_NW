@@ -97,7 +97,8 @@ public final class Application {
                 if (thisProp.getHasOwner()){
                     System.out.println("You have landed on " + thisProp.getName()
                     + "\nIt is owned by " + thisProp.getOwner().getName()
-                    + "You must pay them £" + thisProp.getRent());
+                    + ", You must pay them £" + thisProp.getRent());
+                    gb.spaceAction(tempPlayer.getPosition(), tempPlayer, thisSpace.getType(), thisRoll);
                 } else {
                     System.out.println("You have landed on " + thisProp.getName()
                             + "\nIt costs £" + thisProp.getPrice() + ", would you like to purchase it? y/n");

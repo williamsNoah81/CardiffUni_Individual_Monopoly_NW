@@ -119,7 +119,10 @@ public class GameBoard {
             case PROPERTY:
                 Property pr = (Property) board.get(currentSpace);
                 if (pr.getHasOwner()){
-                    pr.getName();// placeholder
+                    Double rent = pr.getRent();
+                    currentPlayer.removeFunds(rent);
+                    Player pl = pr.getOwner();
+                    pl.addFunds(rent);
                 } else {
                     Double cost = pr.buyProperty(currentPlayer);
                     currentPlayer.removeFunds(cost);
