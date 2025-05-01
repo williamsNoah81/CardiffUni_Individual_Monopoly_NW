@@ -100,7 +100,6 @@ public class GameBoardChecks {
         Player p1 = new Player("John");
 
         gb.spaceAction(3,p1,SpaceType.CONZONE,2);
-
         assertEquals(980.00, p1.getBalance());
     }
 }
