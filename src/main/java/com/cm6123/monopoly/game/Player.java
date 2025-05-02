@@ -1,6 +1,11 @@
 package com.cm6123.monopoly.game;
 
 
+import com.cm6123.monopoly.spaces.Property;
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class Player {
     /**
      * The name of the player.
@@ -20,7 +25,12 @@ public class Player {
     /**
      * The number of turns that a player will miss.
      */
-    private Integer missingTurns = 0;
+    private Integer missingTurns;
+
+    /**
+     * A list of all owned properties.
+     */
+    private List<Property> ownedProperties = new ArrayList<>();
 
     /**
      * Construct a player with the given name at the starting space of 1.
@@ -121,5 +131,23 @@ public class Player {
      */
     public Boolean hasMissingTurns(){
         return missingTurns > 0;
+    }
+
+    /**
+     * Adds the purchased property to the list of owned properties.
+     *
+     * @param theProperty the property to be added.
+     */
+    public void addPropertyOwnership(final Property theProperty){
+        ownedProperties.add(theProperty);
+    }
+
+    /**
+     * Gets the list of owned properties.
+     *
+     * @return the player's owned properties
+     */
+    public List<Property> getOwnedProperties() {
+        return ownedProperties;
     }
 }

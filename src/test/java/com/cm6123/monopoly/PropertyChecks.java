@@ -22,6 +22,14 @@ public class PropertyChecks {
     }
 
     @Test
+    public void shouldReturnListOfOneLength(){
+        Property pr = new Property("Place", 100.00, 10.00);
+        Player p1 = new Player("John");
+        pr.buyProperty(p1);
+        assertEquals(1,p1.getOwnedProperties().size());
+    }
+
+    @Test
     public void shouldReturnNoOwner(){
         Property pr = new Property("Place", 100.00, 10.00);
 

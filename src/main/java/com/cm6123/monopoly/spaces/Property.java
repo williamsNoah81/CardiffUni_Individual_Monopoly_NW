@@ -51,6 +51,7 @@ public class Property extends Space{
         this.owner = newOwner;
         this.hasOwner = true;
         newOwner.removeFunds(propertyPrice);
+        newOwner.addPropertyOwnership(this);
     }
 
     /**
