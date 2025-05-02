@@ -89,12 +89,24 @@ public class Player {
             // makes the position repeat through the board.
             position = tempPos - boardSize;
             // £200 for landing on go or passing.
-            balance += 200.00;
+            passHome();
             message ="After a roll of " + roll
                     + ",\nYou have passed Home, by landing on space "
                     + tempPos + " and you have collected £200";
         }
         return message;
+    }
+
+    /**
+     * Adds the required funds when passing home.
+     */
+    public void passHome(){
+        Double allRent = 0.00;
+        for (int i = 0; i < ownedProperties.size(); i++) {
+            Double tempAmount = ownedProperties.get(i).getRent() * 0.01;
+            allRent += tempAmount;
+        }
+        addFunds(200.00 + allRent);
     }
 
     /**
