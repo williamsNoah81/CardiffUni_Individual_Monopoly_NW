@@ -53,7 +53,7 @@ public class PlayerSetChecks {
         String[] players = {"John", "Paul", "George", "Ringo"};
         PlayerSet ps = new PlayerSet(4, 2, players);
 
-        assertEquals("George", ps.getPlayers()[2].getName());
+        assertEquals("George", ps.makePlayerList()[2].getName());
     }
 
 }

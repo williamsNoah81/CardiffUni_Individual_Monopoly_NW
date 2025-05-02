@@ -62,7 +62,7 @@ public final class Application {
         Integer turnNum = sc.nextInt();
 
         PlayerSet ps = new PlayerSet(playersNum, turnNum, playerNames);
-        Player[] players = ps.getPlayers();
+        Player[] players = ps.makePlayerList();
 
         System.out.println("How many spaces would you like on the board?");
         Integer spaceNum = sc.nextInt();
@@ -115,7 +115,7 @@ public final class Application {
             }
             System.out.println("After actions, " + tempPlayer.getName()
                     + " now has £" + tempPlayer.getBalance());
-            ps.nextPlayer();
+            System.out.println(ps.nextPlayer());
         }
         Winner w = new Winner(players);
         System.out.println("Game Over!"

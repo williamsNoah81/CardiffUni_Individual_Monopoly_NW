@@ -25,6 +25,11 @@ public class PlayerSet {
     private final Integer numberOfTurns;
 
     /**
+     * The set of players.
+     */
+    private Player[] setOfPlayers;
+
+    /**
      * Construct a player set with the given number of players.
      *
      * @param playerNum the number of players
@@ -46,8 +51,8 @@ public class PlayerSet {
      *
      * @return the array of players.
      */
-    public Player[] getPlayers(){
-        Player[] setOfPlayers = new Player[numberOfPlayers];
+    public Player[] makePlayerList(){
+        setOfPlayers = new Player[numberOfPlayers];
         for (int i = 0; i < playerOrder.length; i++) {
             setOfPlayers[i] = new Player(playerOrder[i]);
         }
@@ -55,15 +60,35 @@ public class PlayerSet {
     }
 
     /**
+     * Gets the list of the players in the game.
+     * @return the set of players
+     */
+    public Player[] getSetOfPlayers() {
+        return setOfPlayers;
+    }
+
+    /**
      * Changes the turn to the next player.
      */
-    public void nextPlayer(){
-        if (currentPlayerIndex + 1 == numberOfPlayers){
-            currentPlayerIndex = 0;
-            currentTurn += 1;
-        } else {
-            currentPlayerIndex += 1;
+    public String nextPlayer(){
+        Boolean missTurnsFlag = true;
+        String message = "";
+        while (missTurnsFlag){
+            if (currentPlayerIndex + 1 == numberOfPlayers){
+                currentPlayerIndex = 0;
+                currentTurn += 1;
+            } else {
+                currentPlayerIndex += 1;
+            }
+
+            if (setOfPlayers[currentPlayerIndex].hasMissingTurns()){
+                setOfPlayers[currentPlayerIndex].addMissingTurns(-1);
+                message += "After missing other's turns,";
+            } else {
+                missTurnsFlag = false;
+            }
         }
+        return message;
     }
 
     /**

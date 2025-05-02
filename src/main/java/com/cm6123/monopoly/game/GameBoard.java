@@ -134,6 +134,11 @@ public class GameBoard {
             case PROPERTY:
                 Property pr = (Property) board.get(currentSpace);
                 pr.propertyAction(currentPlayer);
+                break;
+            case COURT:
+                Court co = (Court) board.get(currentSpace);
+                co.juryDuty(currentPlayer);
+                break;
         }
     }
 

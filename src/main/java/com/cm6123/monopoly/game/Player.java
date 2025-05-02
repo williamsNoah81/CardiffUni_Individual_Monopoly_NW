@@ -113,4 +113,17 @@ public class Player {
     public void addMissingTurns(final Integer amount){
         missingTurns += amount;
     }
+
+    /**
+     * Returns whether the player has turns to miss.
+     *
+     * @return whether the player has missingTurns.
+     */
+    public Boolean hasMissingTurns(){
+         if (missingTurns > 0){
+             return true;
+         } else {
+             return false;
+         }
+    }
 }

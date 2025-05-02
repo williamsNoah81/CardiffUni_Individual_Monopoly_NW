@@ -13,7 +13,7 @@ public class WinnerChecks {
     public void shouldReturnCorrectNameAsWinner(){
         String[] players = {"John", "Paul", "George", "Ringo"};
         PlayerSet ps = new PlayerSet(4, 2, players);
-        Player[] playerList = ps.getPlayers();
+        Player[] playerList = ps.makePlayerList();
         playerList[2].moveSpaces(12,10);
         Winner w = new Winner(playerList);
 
