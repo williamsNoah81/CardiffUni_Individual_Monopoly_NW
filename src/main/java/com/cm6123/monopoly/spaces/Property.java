@@ -58,23 +58,30 @@ public class Property extends Space{
      * Lets a player pay the owner of the property.
      *
      * @param renter the player who is paying rent
+     *
+     * @return a message to the user
      */
-    public void rentProperty(final Player renter) {
-        renter.removeFunds(propertyRent);
+    public String rentProperty(final Player renter) {
+        String message = renter.removeFunds(propertyRent);
         owner.addFunds(propertyRent);
+        return message;
     }
 
     /**
      * Chooses the action for the property.
      *
      * @param player the player who landed on the property
+     *
+     * @return a message to the user
      */
-    public void propertyAction(final Player player) {
+    public String propertyAction(final Player player) {
+        String message = "";
         if (hasOwner){
-            rentProperty(player);
+            message += rentProperty(player);
         } else {
             buyProperty(player);
         }
+        return message;
     }
 
     /**
@@ -115,5 +122,13 @@ public class Property extends Space{
      */
     public Player getOwner(){
         return owner;
+    }
+
+    /**
+     * Used to remove the owner of the property, used in bankruptcy.
+     */
+    public void removeOwner(){
+        owner = null;
+        hasOwner = false;
     }
 }

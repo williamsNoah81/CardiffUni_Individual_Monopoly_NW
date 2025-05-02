@@ -33,6 +33,11 @@ public class Player {
     private List<Property> ownedProperties = new ArrayList<>();
 
     /**
+     * Whether the player is bankrupt.
+     */
+    private Boolean isBankrupt;
+
+    /**
      * Construct a player with the given name at the starting space of 1.
      *
      * @param playerName the name of this player.
@@ -42,6 +47,7 @@ public class Player {
         this.position = 1;
         this.balance = 1000.00;
         this.missingTurns = 0;
+        this.isBankrupt = false;
     }
 
     /**
@@ -122,9 +128,36 @@ public class Player {
      * Removes the desired amount ot the balance.
      *
      * @param amount the amount to be removed.
+     *
+     * @return a message to the user
      */
-    public void removeFunds(final Double amount){
-        balance -= amount;
+    public String removeFunds(final Double amount){
+        Property tempProp;
+        String message = "";
+        if (balance < amount && ownedProperties.isEmpty()){
+            isBankrupt = true;
+            message += "\n" + name + " is now bankrupt and out of the game";
+        } else if (balance < amount && !ownedProperties.isEmpty()) {
+            balance -= amount;
+            do {
+                tempProp = ownedProperties.get(1);
+                for (int i = 0; i < ownedProperties.size(); i++) {
+                    if (ownedProperties.get(i).getPrice() < ownedProperties.get(i + 1).getPrice()){
+                        tempProp = ownedProperties.get(i + 1);
+                    }
+                }
+                tempProp.removeOwner();
+                balance += tempProp.getPrice();
+                message += "\nDue to lack of funds, " + tempProp.getName() + " was sold";
+            } while (balance <= 0 || !ownedProperties.isEmpty());
+            if (balance <= 0){
+                isBankrupt = true;
+                message += "\n" + name + " is now bankrupt and out of the game";
+            }
+        } else {
+            balance -= amount;
+        }
+        return message;
     }
 
     /**

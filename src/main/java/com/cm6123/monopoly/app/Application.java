@@ -98,20 +98,23 @@ public final class Application {
                     System.out.println("You have landed on " + thisProp.getName()
                     + "\nIt is owned by " + thisProp.getOwner().getName()
                     + ", You must pay them £" + thisProp.getRent());
-                    gb.spaceAction(tempPlayer.getPosition(), tempPlayer, thisSpace.getType(), thisRoll);
+                    System.out.println(gb.spaceAction(tempPlayer.getPosition(),
+                            tempPlayer, thisSpace.getType(), thisRoll));
                 } else {
                     System.out.println("You have landed on " + thisProp.getName()
                             + "\nIt costs £" + thisProp.getPrice() + ", would you like to purchase it? y/n");
                     String ans = sc.nextLine();
                     if (ans.equals("y")) {
-                        gb.spaceAction(tempPlayer.getPosition(), tempPlayer, thisSpace.getType(), thisRoll);
+                        System.out.println(gb.spaceAction(tempPlayer.getPosition(),
+                                tempPlayer, thisSpace.getType(), thisRoll));
                         System.out.println("You now own " + thisProp.getName());
                     } else {
                         System.out.println("You did not purchase " + thisProp.getName());
                     }
                 }
             } else {
-                gb.spaceAction(tempPlayer.getPosition(), tempPlayer,thisSpace.getType(),thisRoll);
+                System.out.println(gb.spaceAction(tempPlayer.getPosition(),
+                        tempPlayer, thisSpace.getType(), thisRoll));
             }
             System.out.println("After actions, " + tempPlayer.getName()
                     + " now has £" + tempPlayer.getBalance());

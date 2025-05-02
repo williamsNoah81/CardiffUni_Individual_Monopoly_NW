@@ -119,9 +119,12 @@ public class GameBoard {
      * @param roll the number rolled by the played.
      *
      * @param type the type of space landed on.
+     *
+     * @return a message to the user
      */
-    public void spaceAction(
+    public String spaceAction(
             final Integer currentSpace, final Player currentPlayer, final SpaceType type, final Integer roll){
+        String message = "";
         switch (type){
             // Amount for landing on/passing home is added during the movement.
             case HOME, ROAD:
@@ -133,13 +136,14 @@ public class GameBoard {
                 break;
             case PROPERTY:
                 Property pr = (Property) board.get(currentSpace);
-                pr.propertyAction(currentPlayer);
+                message += pr.propertyAction(currentPlayer);
                 break;
             case COURT:
                 Court co = (Court) board.get(currentSpace);
                 co.juryDuty(currentPlayer);
                 break;
         }
+        return message;
     }
 
     /**
