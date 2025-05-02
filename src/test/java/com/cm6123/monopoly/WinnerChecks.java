@@ -5,6 +5,8 @@ import com.cm6123.monopoly.game.Player;
 import com.cm6123.monopoly.game.Winner;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class WinnerChecks {
@@ -13,8 +15,8 @@ public class WinnerChecks {
     public void shouldReturnCorrectNameAsWinner(){
         String[] players = {"John", "Paul", "George", "Ringo"};
         PlayerSet ps = new PlayerSet(4, 2, players);
-        Player[] playerList = ps.makePlayerList();
-        playerList[2].moveSpaces(12,10);
+        List<Player> playerList = ps.makePlayerList();
+        playerList.get(2).moveSpaces(12,10);
         Winner w = new Winner(playerList);
 
         assertEquals("George", w.findWinner());

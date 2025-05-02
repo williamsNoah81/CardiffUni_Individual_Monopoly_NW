@@ -1,6 +1,9 @@
 package com.cm6123.monopoly.game;
 
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class PlayerSet {
 
     /**
@@ -27,7 +30,7 @@ public class PlayerSet {
     /**
      * The set of players.
      */
-    private Player[] setOfPlayers;
+    private List<Player> setOfPlayers = new ArrayList<>();
 
     /**
      * Construct a player set with the given number of players.
@@ -49,12 +52,11 @@ public class PlayerSet {
     /**
      * Creates an array of players in order of creation.
      *
-     * @return the array of players.
+     * @return the list of players.
      */
-    public Player[] makePlayerList(){
-        setOfPlayers = new Player[numberOfPlayers];
+    public List<Player> makePlayerList(){
         for (int i = 0; i < playerOrder.length; i++) {
-            setOfPlayers[i] = new Player(playerOrder[i]);
+            setOfPlayers.add(new Player(playerOrder[i]));
         }
         return setOfPlayers;
     }
@@ -63,7 +65,7 @@ public class PlayerSet {
      * Gets the list of the players in the game.
      * @return the set of players
      */
-    public Player[] getSetOfPlayers() {
+    public List<Player> getSetOfPlayers() {
         return setOfPlayers;
     }
 
@@ -73,7 +75,7 @@ public class PlayerSet {
      * @return a message for the players.
      */
     public String nextPlayer(){
-        Boolean missTurnsFlag = true;
+        boolean missTurnsFlag = true;
         String message = "";
         while (missTurnsFlag){
             if (currentPlayerIndex + 1 == numberOfPlayers){
@@ -82,10 +84,13 @@ public class PlayerSet {
             } else {
                 currentPlayerIndex += 1;
             }
+            if (setOfPlayers.get(currentPlayerIndex).getBankrupt()){
+                setOfPlayers.remove(setOfPlayers.get(currentPlayerIndex));
+            }
 
-            if (setOfPlayers[currentPlayerIndex].hasMissingTurns()){
-                setOfPlayers[currentPlayerIndex].addMissingTurns(-1);
-                message += setOfPlayers[currentPlayerIndex].getName()
+            if (setOfPlayers.get(currentPlayerIndex).hasMissingTurns()){
+                setOfPlayers.get(currentPlayerIndex).addMissingTurns(-1);
+                message += "\n" + setOfPlayers.get(currentPlayerIndex).getName()
                         + "'s turn has been skipped";
             } else {
                 missTurnsFlag = false;

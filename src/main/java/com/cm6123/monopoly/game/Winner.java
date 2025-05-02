@@ -1,18 +1,21 @@
 package com.cm6123.monopoly.game;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Winner {
 
     /**
      * The list of players.
      */
-    private final Player[] players;
+    private final List<Player> players = new ArrayList<>();
     /**
      * Constructor for the winner class.
      *
      * @param thePlayers the list of players.
      */
-    public Winner(final Player[] thePlayers){
-        players = thePlayers;
+    public Winner(final List<Player> thePlayers){
+        players.addAll(thePlayers);
     }
 
     /**
@@ -21,10 +24,10 @@ public class Winner {
      * @return the winner's name
      */
     public String findWinner(){
-        String winName = players[0].getName();
-        for (int i = 0; i < players.length - 1; i++) {
-            if (players[i].getBalance() < players[i + 1].getBalance()){
-                winName = players[i + 1].getName();
+        String winName = players.get(0).getName();
+        for (int i = 0; i < players.size() - 1; i++) {
+            if (players.get(i).getBalance() < players.get(i + 1).getBalance()){
+                winName = players.get(i + 1).getName();
             }
         }
         return winName;

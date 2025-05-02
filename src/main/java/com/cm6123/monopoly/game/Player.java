@@ -95,24 +95,27 @@ public class Player {
             // makes the position repeat through the board.
             position = tempPos - boardSize;
             // £200 for landing on go or passing.
-            passHome();
+            Double amount = passHome();
             message ="After a roll of " + roll
                     + ",\nYou have passed Home, by landing on space "
-                    + tempPos + " and you have collected £200";
+                    + tempPos + " and you have collected £" + amount;
         }
         return message;
     }
 
     /**
      * Adds the required funds when passing home.
+     *
+     * @return the amount of money gained.
      */
-    public void passHome(){
+    public Double passHome(){
         Double allRent = 0.00;
         for (int i = 0; i < ownedProperties.size(); i++) {
             Double tempAmount = ownedProperties.get(i).getRent() * 0.01;
             allRent += tempAmount;
         }
         addFunds(200.00 + allRent);
+        return allRent;
     }
 
     /**
@@ -133,10 +136,10 @@ public class Player {
      */
     public String removeFunds(final Double amount){
         Property tempProp;
-        String message = "";
+        StringBuilder message = new StringBuilder();
         if (balance < amount && ownedProperties.isEmpty()){
             isBankrupt = true;
-            message += "\n" + name + " is now bankrupt and out of the game";
+            message.append("\n").append(name).append(" is now bankrupt and out of the game");
         } else if (balance < amount && !ownedProperties.isEmpty()) {
             balance -= amount;
             do {
@@ -148,16 +151,16 @@ public class Player {
                 }
                 tempProp.removeOwner();
                 balance += tempProp.getPrice();
-                message += "\nDue to lack of funds, " + tempProp.getName() + " was sold";
-            } while (balance <= 0 || !ownedProperties.isEmpty());
+                message.append("\nDue to lack of funds, ").append(tempProp.getName()).append(" was sold");
+            } while (balance <= 0 && !ownedProperties.isEmpty());
             if (balance <= 0){
                 isBankrupt = true;
-                message += "\n" + name + " is now bankrupt and out of the game";
+                message.append("\n").append(name).append(" is now bankrupt and out of the game");
             }
         } else {
             balance -= amount;
         }
-        return message;
+        return message.toString();
     }
 
     /**
@@ -194,5 +197,14 @@ public class Player {
      */
     public List<Property> getOwnedProperties() {
         return ownedProperties;
+    }
+
+    /**
+     * Gets the isBankrupt variable.
+     *
+     * @return whether the player is bankrupt
+     */
+    public Boolean getBankrupt() {
+        return isBankrupt;
     }
 }

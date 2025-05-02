@@ -14,6 +14,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Scanner;
 
 
@@ -62,7 +63,7 @@ public final class Application {
         Integer turnNum = sc.nextInt();
 
         PlayerSet ps = new PlayerSet(playersNum, turnNum, playerNames);
-        Player[] players = ps.makePlayerList();
+        List<Player> players = ps.makePlayerList();
 
         System.out.println("How many spaces would you like on the board?");
         Integer spaceNum = sc.nextInt();
@@ -82,7 +83,7 @@ public final class Application {
 
 //      The main game loop, which will end when all turns are completed.
         while (!ps.isGameOver()){
-            Player tempPlayer = players[ps.getPlayerTurn()];
+            Player tempPlayer = players.get(ps.getPlayerTurn());
             logger.info("new loop");
             System.out.println("Turn " + ps.getTurn()
                     + "\n" + tempPlayer.getName() + ", enter to roll");
