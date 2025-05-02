@@ -4,6 +4,7 @@ import com.cm6123.monopoly.spaces.ConZone;
 import com.cm6123.monopoly.spaces.Home;
 import com.cm6123.monopoly.spaces.Property;
 import com.cm6123.monopoly.spaces.Road;
+import com.cm6123.monopoly.spaces.Court;
 import com.cm6123.monopoly.spaces.Space;
 import com.cm6123.monopoly.spaces.SpaceType;
 
@@ -56,6 +57,7 @@ public class GameBoard {
                 board.put(i + 1, new Road());
         }
         addConZone();
+        addCourt();
         addProperties();
         return board;
     }
@@ -69,6 +71,20 @@ public class GameBoard {
         for (int i = 0; i < 3; i++) {
             board.replace(tempRand + i, new ConZone());
         }
+    }
+
+    /**
+     * Adds a cour to a board.
+     */
+    public void addCourt(){
+        Random rand = new Random();
+        Integer tempRand;
+        do{
+            tempRand = rand.nextInt(spaces - 1) + 1;
+        } while (!board.get(tempRand).getType().equals(SpaceType.ROAD));
+
+        board.replace(tempRand, new Court());
+
     }
 
     /**
@@ -113,20 +129,11 @@ public class GameBoard {
                 break;
             case CONZONE:
                 ConZone cz = (ConZone) board.get(currentSpace);
-                Double fine = cz.calcFine(roll);
-                currentPlayer.removeFunds(fine);
+                cz.finePlayer(roll, currentPlayer);
                 break;
             case PROPERTY:
                 Property pr = (Property) board.get(currentSpace);
-                if (pr.getHasOwner()){
-                    Double rent = pr.getRent();
-                    currentPlayer.removeFunds(rent);
-                    Player pl = pr.getOwner();
-                    pl.addFunds(rent);
-                } else {
-                    Double cost = pr.buyProperty(currentPlayer);
-                    currentPlayer.removeFunds(cost);
-                }
+                pr.propertyAction(currentPlayer);
         }
     }
 

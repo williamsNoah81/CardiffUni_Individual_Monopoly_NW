@@ -67,4 +67,22 @@ public class PlayerChecks {
 
         assertEquals(1, pos);
     }
+
+    @Test
+    public void shouldReturn900AfterRemoving100(){
+        Player p = new Player("John");
+        p.removeFunds(100.00);
+        Double bal = p.getBalance();
+
+        assertEquals(900.00, bal);
+    }
+
+    @Test
+    public void shouldReturn1100AfterAdding100(){
+        Player p = new Player("John");
+        p.addFunds(100.00);
+        Double bal = p.getBalance();
+
+        assertEquals(1100.00, bal);
+    }
 }

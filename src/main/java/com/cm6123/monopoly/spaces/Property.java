@@ -46,12 +46,34 @@ public class Property extends Space{
      * Lets the player buy the property.
      *
      * @param newOwner the player who is buying the property
-     * @return The cost of the property
      */
-    public Double buyProperty(final Player newOwner){
+    public void buyProperty(final Player newOwner) {
         this.owner = newOwner;
         this.hasOwner = true;
-        return propertyPrice;
+        newOwner.removeFunds(propertyPrice);
+    }
+
+    /**
+     * Lets a player pay the owner of the property.
+     *
+     * @param renter the player who is paying rent
+     */
+    public void rentProperty(final Player renter) {
+        renter.removeFunds(propertyRent);
+        owner.addFunds(propertyRent);
+    }
+
+    /**
+     * Chooses the action for the property.
+     *
+     * @param player the player who landed on the property
+     */
+    public void propertyAction(final Player player) {
+        if (hasOwner){
+            rentProperty(player);
+        } else {
+            buyProperty(player);
+        }
     }
 
     /**
@@ -88,7 +110,7 @@ public class Property extends Space{
 
     /**
      * gets the property owner.
-     * @return the player that wons this property
+     * @return the player that owns this property
      */
     public Player getOwner(){
         return owner;

@@ -8,9 +8,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class PropertyChecks {
     @Test
-    public void shouldReturnCorrectPrice(){
+    public void shouldReturnCorrectBalance(){
         Property pr = new Property("Place", 100.00, 10.00);
-        assertEquals(100.00,pr.buyProperty(new Player("John")));
+        Player p1 = new Player("John");
+        pr.buyProperty(p1);
+        assertEquals(900.00,p1.getBalance());
     }
     @Test
     public void shouldReturnCorrectOwner(){

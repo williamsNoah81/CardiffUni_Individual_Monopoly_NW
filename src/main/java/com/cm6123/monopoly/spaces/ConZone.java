@@ -1,5 +1,7 @@
 package com.cm6123.monopoly.spaces;
 
+import com.cm6123.monopoly.game.Player;
+
 public class ConZone extends Space{
 
     /**
@@ -14,9 +16,9 @@ public class ConZone extends Space{
      *
      * @param roll the number that the player rolled.
      *
-     * @return the amount of money for thr fine.
+     * @param player the player who landed in the zone.
      */
-    public Double calcFine(final Integer roll){
-        return roll * 10.00;
+    public void finePlayer(final Integer roll, final Player player) {
+        player.removeFunds(roll * 10.00);
     }
 }
