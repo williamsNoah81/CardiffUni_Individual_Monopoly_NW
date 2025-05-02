@@ -69,6 +69,8 @@ public class PlayerSet {
 
     /**
      * Changes the turn to the next player.
+     *
+     * @return a message for the players.
      */
     public String nextPlayer(){
         Boolean missTurnsFlag = true;
@@ -83,7 +85,8 @@ public class PlayerSet {
 
             if (setOfPlayers[currentPlayerIndex].hasMissingTurns()){
                 setOfPlayers[currentPlayerIndex].addMissingTurns(-1);
-                message += "After missing other's turns,";
+                message += setOfPlayers[currentPlayerIndex].getName()
+                        + "'s turn has been skipped";
             } else {
                 missTurnsFlag = false;
             }

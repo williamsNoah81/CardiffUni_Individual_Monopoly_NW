@@ -120,10 +120,6 @@ public class Player {
      * @return whether the player has missingTurns.
      */
     public Boolean hasMissingTurns(){
-         if (missingTurns > 0){
-             return true;
-         } else {
-             return false;
-         }
+        return missingTurns > 0;
     }
 }
