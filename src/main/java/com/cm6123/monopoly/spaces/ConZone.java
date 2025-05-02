@@ -12,7 +12,7 @@ public class ConZone extends Space{
     }
 
     /**
-     * Calculates the price of the fine.
+     * Fines the player.
      *
      * @param roll the number that the player rolled.
      *

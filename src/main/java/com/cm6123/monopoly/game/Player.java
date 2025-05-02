@@ -20,7 +20,7 @@ public class Player {
     /**
      * The number of turns that a player will miss.
      */
-    private Integer missingTurns;
+    private Integer missingTurns = 0;
 
     /**
      * Construct a player with the given name at the starting space of 1.
@@ -103,5 +103,14 @@ public class Player {
      */
     public void removeFunds(final Double amount){
         balance -= amount;
+    }
+
+    /**
+     * Adds the desired amount of turns to miss.
+     *
+     * @param amount the amount to be added.
+     */
+    public void addMissingTurns(final Integer amount){
+        missingTurns += amount;
     }
 }
