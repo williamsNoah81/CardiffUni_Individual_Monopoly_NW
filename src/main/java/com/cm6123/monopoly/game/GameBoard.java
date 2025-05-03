@@ -133,6 +133,7 @@ public class GameBoard {
             case CONZONE:
                 ConZone cz = (ConZone) board.get(currentSpace);
                 cz.finePlayer(roll, currentPlayer);
+                message += "You have landed in a congestion zone, and must pay 10 times your roll";
                 break;
             case PROPERTY:
                 Property pr = (Property) board.get(currentSpace);
@@ -141,6 +142,8 @@ public class GameBoard {
             case COURT:
                 Court co = (Court) board.get(currentSpace);
                 co.juryDuty(currentPlayer);
+                message += "You have landed on court, you must complete jury duty"
+                        + "\nYou will be payed £100, but you will miss two turns.";
                 break;
         }
         return message;

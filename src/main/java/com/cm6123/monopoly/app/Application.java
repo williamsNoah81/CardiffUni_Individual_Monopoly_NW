@@ -84,7 +84,7 @@ public final class Application {
 //      The main game loop, which will end when all turns are completed.
         while (!ps.isGameOver()){
             Player tempPlayer = players.get(ps.getPlayerTurn());
-            logger.info("new loop");
+            logger.info("new turn loop");
             System.out.println("Turn " + ps.getTurn()
                     + "\n" + tempPlayer.getName() + ", enter to roll");
             sc.nextLine();
@@ -99,6 +99,7 @@ public final class Application {
                     System.out.println("You have landed on " + thisProp.getName()
                     + "\nIt is owned by " + thisProp.getOwner().getName()
                     + ", You must pay them £" + thisProp.getRent());
+                    // Action made here
                     System.out.println(gb.spaceAction(tempPlayer.getPosition(),
                             tempPlayer, thisSpace.getType(), thisRoll));
                 } else {
@@ -106,6 +107,7 @@ public final class Application {
                             + "\nIt costs £" + thisProp.getPrice() + ", would you like to purchase it? y/n");
                     String ans = sc.nextLine();
                     if (ans.equals("y")) {
+                        // Action made here
                         System.out.println(gb.spaceAction(tempPlayer.getPosition(),
                                 tempPlayer, thisSpace.getType(), thisRoll));
                         System.out.println("You now own " + thisProp.getName());
@@ -114,6 +116,7 @@ public final class Application {
                     }
                 }
             } else {
+                // Action made here
                 System.out.println(gb.spaceAction(tempPlayer.getPosition(),
                         tempPlayer, thisSpace.getType(), thisRoll));
             }
