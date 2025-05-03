@@ -12,6 +12,7 @@ public class PlayerSetChecks {
     public void shouldEqual1AfterNewTurn(){
         String[] players = {"John", "Paul"};
         PlayerSet ps = new PlayerSet(2, 3, players);
+        ps.makePlayerList();
         ps.nextPlayer();
 
         assertEquals(1, ps.getPlayerTurn());
@@ -21,6 +22,7 @@ public class PlayerSetChecks {
     public void shouldEqual2AfterTwoNewTurns(){
         String[] players = {"John", "Paul", "George"};
         PlayerSet ps = new PlayerSet(3, 3, players);
+        ps.makePlayerList();
         ps.nextPlayer();
         ps.nextPlayer();
 
@@ -31,6 +33,7 @@ public class PlayerSetChecks {
     public void shouldEqual0AfterResetOnNewTurn(){
         String[] players = {"John", "Paul"};
         PlayerSet ps = new PlayerSet(2, 3, players);
+        ps.makePlayerList();
         ps.nextPlayer();
         ps.nextPlayer();
 
@@ -41,6 +44,7 @@ public class PlayerSetChecks {
     public void ShouldEndGameAfterTwoTurns(){
         String[] players = {"John", "Paul"};
         PlayerSet ps = new PlayerSet(2, 2, players);
+        ps.makePlayerList();
         for (int i = 0; i < 4; i++) {
             ps.nextPlayer();
         }
