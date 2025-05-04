@@ -127,7 +127,7 @@ public class Property extends Space{
     /**
      * Used to remove the owner of the property, used in bankruptcy.
      */
-    public void removeOwner(){
+    public void removeOwner() {
         owner = null;
         hasOwner = false;
     }

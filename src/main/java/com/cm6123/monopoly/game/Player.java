@@ -143,14 +143,17 @@ public class Player {
         } else if (balance < amount && !ownedProperties.isEmpty()) {
             balance -= amount;
             do {
-                tempProp = ownedProperties.get(1);
-                for (int i = 0; i < ownedProperties.size(); i++) {
-                    if (ownedProperties.get(i).getPrice() < ownedProperties.get(i + 1).getPrice()){
-                        tempProp = ownedProperties.get(i + 1);
+                tempProp = ownedProperties.get(0);
+                if (ownedProperties.size() > 1){
+                    for (int i = 0; i < ownedProperties.size() - 1; i++) {
+                        if (ownedProperties.get(i).getPrice() < ownedProperties.get(i + 1).getPrice()){
+                            tempProp = ownedProperties.get(i + 1);
+                        }
                     }
                 }
                 tempProp.removeOwner();
-                balance += tempProp.getPrice();
+                ownedProperties.remove(tempProp);
+                balance += tempProp.getPrice()/2;
                 message.append("\nDue to lack of funds, ").append(tempProp.getName()).append(" was sold");
             } while (balance <= 0 && !ownedProperties.isEmpty());
             if (balance <= 0){
