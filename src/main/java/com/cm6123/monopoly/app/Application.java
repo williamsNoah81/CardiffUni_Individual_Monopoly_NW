@@ -63,8 +63,7 @@ public final class Application {
         Integer turnNum = sc.nextInt();
 
         PlayerSet ps = new PlayerSet(playersNum, turnNum, playerNames);
-        ps.makePlayerList();
-        List<Player> players = ps.getSetOfPlayers();
+        List<Player> players = ps.makePlayerList();
 
         System.out.println("How many spaces would you like on the board?");
         Integer spaceNum = sc.nextInt();
@@ -72,8 +71,8 @@ public final class Application {
 
         GameBoard gb = new GameBoard(spaceNum);
         // creating potential properties
-        gb.addProperty("Old Kent Road", 60.00, 5.00);
-        gb.addProperty("Euston Road", 100.00, 10.00);
+        gb.addProperty("Old Kent Road", 100.00, 10.00);
+        gb.addProperty("Euston Road", 120.00, 12.00);
         gb.addProperty("Whitehall", 140.00, 15.00);
         gb.addProperty("Fleet Street", 220.00, 20.00);
         gb.addProperty("Leicester Square", 260.00, 25.00);
@@ -123,7 +122,7 @@ public final class Application {
             }
             System.out.println("After actions, " + tempPlayer.getName()
                     + " now has £" + tempPlayer.getBalance());
-            System.out.println(ps.nextPlayer());
+            System.out.println(ps.nextPlayer(players));
         }
         Winner w = new Winner(players);
         System.out.println("Game Over!"

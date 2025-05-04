@@ -85,4 +85,12 @@ public class PlayerChecks {
 
         assertEquals(1100.00, bal);
     }
+
+    @Test
+    public void shouldTrueAfterAddingMissingTurns(){
+        Player p = new Player("John");
+        p.addMissingTurns(2);
+
+        assertEquals(true, p.hasMissingTurns());
+    }
 }

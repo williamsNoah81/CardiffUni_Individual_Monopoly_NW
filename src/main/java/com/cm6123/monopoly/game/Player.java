@@ -115,7 +115,7 @@ public class Player {
             allRent += tempAmount;
         }
         addFunds(200.00 + allRent);
-        return allRent;
+        return 200.00 + allRent;
     }
 
     /**

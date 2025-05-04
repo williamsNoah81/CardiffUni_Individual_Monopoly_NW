@@ -51,11 +51,14 @@ public class PlayerSet {
 
     /**
      * Creates an array of players in order of creation.
+     *
+     * @return the list of players.
      */
-    public void makePlayerList(){
+    public List<Player> makePlayerList(){
         for (int i = 0; i < playerOrder.length; i++) {
             setOfPlayers.add(new Player(playerOrder[i]));
         }
+        return setOfPlayers;
     }
 
     /**
@@ -69,9 +72,11 @@ public class PlayerSet {
     /**
      * Changes the turn to the next player.
      *
+     * @param playerSet the ste of players
+     *
      * @return a message for the players.
      */
-    public String nextPlayer(){
+    public String nextPlayer(final List<Player> playerSet){
         boolean missTurnsFlag = true;
         String message = "";
         while (missTurnsFlag){
@@ -81,13 +86,14 @@ public class PlayerSet {
             } else {
                 currentPlayerIndex += 1;
             }
-            if (setOfPlayers.get(currentPlayerIndex).getBankrupt()){
-                setOfPlayers.remove(setOfPlayers.get(currentPlayerIndex));
+
+            if (playerSet.get(currentPlayerIndex).getBankrupt()){
+                playerSet.remove(playerSet.get(currentPlayerIndex));
             }
 
-            if (setOfPlayers.get(currentPlayerIndex).hasMissingTurns()){
-                setOfPlayers.get(currentPlayerIndex).addMissingTurns(-1);
-                message += "\n" + setOfPlayers.get(currentPlayerIndex).getName()
+            if (playerSet.get(currentPlayerIndex).hasMissingTurns()){
+                playerSet.get(currentPlayerIndex).addMissingTurns(-1);
+                message += "\n" + playerSet.get(currentPlayerIndex).getName()
                         + "'s turn has been skipped";
             } else {
                 missTurnsFlag = false;

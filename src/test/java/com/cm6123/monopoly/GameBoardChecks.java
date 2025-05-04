@@ -10,7 +10,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import java.util.ArrayList;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.stream.Stream;
@@ -179,37 +179,33 @@ public class GameBoardChecks {
     public void shouldSkipPlayerOnesTurns(){
         GameBoard gb = new GameBoard(16);
         HashMap<Integer, Space> board = gb.getBoard();
-        Court co = new Court();
 
         // resets the board to Roads
-        for (int i = 0; i < board.size(); i++) {
+        for (int i = 1; i < board.size(); i++) {
             gb.editSpace(i, SpaceType.ROAD);
         }
 
         gb.editSpace(3,SpaceType.COURT);
-        Player p1 = new Player("John");
-        Player p2 = new Player("Paul");
         String[] players = {"John","Paul"};
-        PlayerSet ps = new PlayerSet(2, 5, players);
+        PlayerSet ps = new PlayerSet(2, 4, players);
         ps.makePlayerList();
         List<Player> playerList = ps.getSetOfPlayers();
 
         DiceSet mockDiceSet = mock(DiceSet.class);
         when(mockDiceSet.roll()).thenReturn(3);
 
-        p1.moveSpaces(2,16);
-        gb.spaceAction(3,p1,SpaceType.COURT,2);
-        ps.nextPlayer();
+        Player tempPlayer = playerList.get(0);
+        tempPlayer.moveSpaces(2,16);
+        gb.spaceAction(tempPlayer.getPosition(),playerList.get(0),SpaceType.COURT,2);
+        ps.nextPlayer(playerList);
 
         while (!ps.isGameOver()) {
-            Player tempPlayer = playerList.get(ps.getPlayerTurn());
+            tempPlayer = playerList.get(ps.getPlayerTurn());
             Integer thisRoll = mockDiceSet.roll();
-            gb.spaceAction(tempPlayer.getPosition(),
-                    tempPlayer, SpaceType.ROAD, thisRoll);
             tempPlayer.moveSpaces(thisRoll,16);
-            ps.nextPlayer();
+            ps.nextPlayer(playerList);
         }
 
-        assertEquals(5, p1.getPosition());
+        assertEquals(6, playerList.get(0).getPosition());
     }
 }

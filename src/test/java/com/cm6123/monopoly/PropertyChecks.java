@@ -42,4 +42,12 @@ public class PropertyChecks {
         pr.buyProperty(new Player("John"));
         assertEquals(true,pr.getHasOwner());
     }
+
+    @Test
+    public void shouldReturnNoOwnerAfterRemoving(){
+        Property pr = new Property("Place", 100.00, 10.00);
+        pr.buyProperty(new Player("John"));
+        pr.removeOwner();
+        assertEquals(false,pr.getHasOwner());
+    }
 }
