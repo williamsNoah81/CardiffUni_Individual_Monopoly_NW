@@ -1,20 +1,23 @@
 package com.cm6123.monopoly;
 
+import com.cm6123.monopoly.dice.DiceSet;
 import com.cm6123.monopoly.game.GameBoard;
 import com.cm6123.monopoly.game.Player;
-import com.cm6123.monopoly.spaces.ConZone;
-import com.cm6123.monopoly.spaces.Property;
-import com.cm6123.monopoly.spaces.SpaceType;
-import com.cm6123.monopoly.spaces.Space;
+import com.cm6123.monopoly.game.PlayerSet;
+import com.cm6123.monopoly.spaces.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 
 public class GameBoardChecks {
@@ -170,5 +173,43 @@ public class GameBoardChecks {
         gb.spaceAction(3,p2,SpaceType.PROPERTY,2);
         assertEquals(945, p1.getBalance());
         // 945 = 1000 - 60(the cost of the property) + 5(the rent money)
+    }
+
+    @Test
+    public void shouldSkipPlayerOnesTurns(){
+        GameBoard gb = new GameBoard(16);
+        HashMap<Integer, Space> board = gb.getBoard();
+        Court co = new Court();
+
+        // resets the board to Roads
+        for (int i = 0; i < board.size(); i++) {
+            gb.editSpace(i, SpaceType.ROAD);
+        }
+
+        gb.editSpace(3,SpaceType.COURT);
+        Player p1 = new Player("John");
+        Player p2 = new Player("Paul");
+        String[] players = {"John","Paul"};
+        PlayerSet ps = new PlayerSet(2, 5, players);
+        ps.makePlayerList();
+        List<Player> playerList = ps.getSetOfPlayers();
+
+        DiceSet mockDiceSet = mock(DiceSet.class);
+        when(mockDiceSet.roll()).thenReturn(3);
+
+        p1.moveSpaces(2,16);
+        gb.spaceAction(3,p1,SpaceType.COURT,2);
+        ps.nextPlayer();
+
+        while (!ps.isGameOver()) {
+            Player tempPlayer = playerList.get(ps.getPlayerTurn());
+            Integer thisRoll = mockDiceSet.roll();
+            gb.spaceAction(tempPlayer.getPosition(),
+                    tempPlayer, SpaceType.ROAD, thisRoll);
+            tempPlayer.moveSpaces(thisRoll,16);
+            ps.nextPlayer();
+        }
+
+        assertEquals(5, p1.getPosition());
     }
 }

@@ -170,4 +170,29 @@ public class GameBoard {
     public ArrayList<String> getPropertyNames() {
         return propertyNames;
     }
+
+    /**
+     * @param index the index of the space that will change
+     * @param spaceType the spaceType of the desired new space
+     */
+    public void editSpace(final Integer index, final SpaceType spaceType) {
+        switch (spaceType){
+            default:
+            case HOME:
+                board.put(index,new Home());
+                break;
+            case COURT:
+                board.put(index,new Court());
+                break;
+            case PROPERTY:
+                board.put(index,new Property("ABC", 100.00, 10.00));
+                break;
+            case CONZONE:
+                board.put(index,new ConZone());
+                break;
+            case ROAD:
+                board.put(index,new Road());
+                break;
+        }
+    }
 }

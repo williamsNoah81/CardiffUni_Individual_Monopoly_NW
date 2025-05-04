@@ -56,8 +56,9 @@ public class PlayerSetChecks {
     public void shouldReturnCorrectNamesFromPlayerSet(){
         String[] players = {"John", "Paul", "George", "Ringo"};
         PlayerSet ps = new PlayerSet(4, 2, players);
+        ps.makePlayerList();
 
-        assertEquals("George", ps.makePlayerList().get(2).getName());
+        assertEquals("George", ps.getSetOfPlayers().get(2).getName());
     }
 
 }

@@ -51,14 +51,11 @@ public class PlayerSet {
 
     /**
      * Creates an array of players in order of creation.
-     *
-     * @return the list of players.
      */
-    public List<Player> makePlayerList(){
+    public void makePlayerList(){
         for (int i = 0; i < playerOrder.length; i++) {
             setOfPlayers.add(new Player(playerOrder[i]));
         }
-        return setOfPlayers;
     }
 
     /**

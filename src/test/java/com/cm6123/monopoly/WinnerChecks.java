@@ -15,7 +15,8 @@ public class WinnerChecks {
     public void shouldReturnCorrectNameAsWinner(){
         String[] players = {"John", "Paul", "George", "Ringo"};
         PlayerSet ps = new PlayerSet(4, 2, players);
-        List<Player> playerList = ps.makePlayerList();
+        ps.makePlayerList();
+        List<Player> playerList = ps.getSetOfPlayers();
         playerList.get(2).moveSpaces(12,10);
         Winner w = new Winner(playerList);
 

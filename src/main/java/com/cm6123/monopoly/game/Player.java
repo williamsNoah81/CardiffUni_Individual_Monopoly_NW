@@ -169,7 +169,7 @@ public class Player {
      * @param amount the amount to be added.
      */
     public void addMissingTurns(final Integer amount){
-        missingTurns += amount;
+        this.missingTurns += amount;
     }
 
     /**
