@@ -97,7 +97,7 @@ public class GameBoard {
     public void addProperties(){
         Random rand = new Random();
 
-        Integer numOfProperties = Math.round(spaces/4) ;
+        Integer numOfProperties = Math.round(spaces/4);
         if(numOfProperties > propertyNames.size()){
             numOfProperties = propertyNames.size();
         }
