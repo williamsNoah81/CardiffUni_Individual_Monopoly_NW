@@ -169,9 +169,10 @@ public class Player {
     /**
      * Adds the desired amount of turns to miss.
      *
-     * @param amount the amount to be added.
+     * @param amount the amount to be added. Amount must be positive.
      */
     public void addMissingTurns(final Integer amount){
+
         this.missingTurns += amount;
     }
 

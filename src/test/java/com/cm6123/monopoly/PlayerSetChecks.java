@@ -95,4 +95,15 @@ public class PlayerSetChecks {
 
         assertEquals(2, ps.getSetOfPlayers().size());
     }
+
+    @Test
+    public void shouldThrowExceptionAndReturnMessage(){
+        String[] names = {"a"};
+        PlayerSet ps = new PlayerSet(3,4,names);
+        List<Player> players = ps.makePlayerList();
+        players.get(0).removeFunds(1001.00);
+        String mes = ps.nextPlayer(players);
+
+        assertEquals("No players remaining\na", mes);
+    }
 }

@@ -63,7 +63,7 @@ public class PlayerSet {
 
     /**
      * Gets the list of the players in the game.
-     * @return the set of players
+     * @return the list of players
      */
     public List<Player> getSetOfPlayers() {
         return setOfPlayers;
@@ -72,32 +72,38 @@ public class PlayerSet {
     /**
      * Changes the turn to the next player.
      *
-     * @param playerSet the ste of players
+     * @param playerSet the set of players. Must have players in the list.
      *
      * @return a message for the players.
      */
     public String nextPlayer(final List<Player> playerSet){
         boolean missTurnsFlag = true;
         String message = "";
-        while (missTurnsFlag){
-            if (currentPlayerIndex + 1 == numberOfPlayers){
-                currentPlayerIndex = 0;
-                currentTurn += 1;
-            } else {
-                currentPlayerIndex += 1;
-            }
+        try{
+            while (missTurnsFlag){
+                if (currentPlayerIndex + 1 == numberOfPlayers){
+                    currentPlayerIndex = 0;
+                    currentTurn += 1;
+                } else {
+                    currentPlayerIndex += 1;
+                }
 
-            if (playerSet.get(currentPlayerIndex).getBankrupt()){
-                playerSet.remove(playerSet.get(currentPlayerIndex));
-            }
+                if (playerSet.get(currentPlayerIndex).getBankrupt()){
+                    playerSet.remove(playerSet.get(currentPlayerIndex));
+                }
 
-            if (playerSet.get(currentPlayerIndex).hasMissingTurns()){
-                playerSet.get(currentPlayerIndex).addMissingTurns(-1);
-                message += "\n" + playerSet.get(currentPlayerIndex).getName()
-                        + "'s turn has been skipped";
-            } else {
-                missTurnsFlag = false;
+                if (playerSet.get(currentPlayerIndex).hasMissingTurns()){
+                    playerSet.get(currentPlayerIndex).addMissingTurns(-1);
+                    message += "\n" + playerSet.get(currentPlayerIndex).getName()
+                            + "'s turn has been skipped";
+                } else {
+                    missTurnsFlag = false;
+                }
             }
+        } catch (java.lang.IndexOutOfBoundsException e){
+            message = "No players remaining";
+            Winner w = new Winner(playerSet);
+            message = message + "\n" + w.findWinner();
         }
         return message;
     }

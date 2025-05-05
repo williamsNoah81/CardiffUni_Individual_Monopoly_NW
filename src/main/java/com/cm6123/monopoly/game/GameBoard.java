@@ -40,10 +40,14 @@ public class GameBoard {
     /**
      * Construct a game board with the given number of spaces.
      *
-     * @param numberOfSpaces the number of spaces that will be on the board.
+     * @param numberOfSpaces the number of spaces that will be on the board. Min 7 spaces.
      */
     public GameBoard(final Integer numberOfSpaces){
-        this.spaces = numberOfSpaces;
+        if (numberOfSpaces < 7){
+            this.spaces = 7;
+        } else {
+            this.spaces = numberOfSpaces;
+        }
     }
 
     /**
