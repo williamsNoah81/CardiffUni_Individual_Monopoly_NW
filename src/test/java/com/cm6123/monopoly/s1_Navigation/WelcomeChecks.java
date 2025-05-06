@@ -1,4 +1,4 @@
-package com.cm6123.monopoly;
+package com.cm6123.monopoly.s1_Navigation;
 
 import com.cm6123.monopoly.game.Welcome;
 import org.junit.jupiter.api.Test;

@@ -1,4 +1,4 @@
-package com.cm6123.monopoly;
+package com.cm6123.monopoly.s3_Court;
 
 import com.cm6123.monopoly.game.Player;
 import com.cm6123.monopoly.spaces.Court;

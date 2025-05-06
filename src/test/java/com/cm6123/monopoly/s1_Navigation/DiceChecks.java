@@ -1,4 +1,4 @@
-package com.cm6123.monopoly;
+package com.cm6123.monopoly.s1_Navigation;
 
 import com.cm6123.monopoly.dice.Dice;
 import org.junit.jupiter.api.Assertions;

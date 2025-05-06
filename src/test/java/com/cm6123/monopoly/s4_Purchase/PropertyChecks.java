@@ -1,4 +1,4 @@
-package com.cm6123.monopoly;
+package com.cm6123.monopoly.s4_Purchase;
 
 import com.cm6123.monopoly.game.Player;
 import com.cm6123.monopoly.spaces.Property;

@@ -1,4 +1,4 @@
-package com.cm6123.monopoly;
+package com.cm6123.monopoly.s2_Congestion;
 
 
 import com.cm6123.monopoly.game.Player;
