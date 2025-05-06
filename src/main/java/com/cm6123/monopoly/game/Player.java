@@ -98,7 +98,7 @@ public class Player {
             Double amount = passHome();
             message ="After a roll of " + roll
                     + ",\nYou have passed Home, by landing on space "
-                    + tempPos + " and you have collected £" + amount;
+                    + position + " and you have collected £" + amount;
         }
         return message;
     }
